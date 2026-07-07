@@ -1,4 +1,4 @@
-:root {
+xzn:root {
   color-scheme: light;
   font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
@@ -522,7 +522,33 @@ select {
     grid-template-columns: 1fr;
   }
   .hero {
-    gap: 20px;
+    gap: 28px;
+  }
+  .hero-copy {
+    max-width: 100%;
+  }
+  .hero-image {
+    min-height: 300px;
+  }
+  .site-footer {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    padding: 20px 20px 32px;
+  }
+  .site-header {
+    gap: 16px;
+  }
+  .hero-card {
+    padding: 24px;
+  }
+  .product-grid,
+  .collection-grid,
+  .details-section .feature-list {
+    gap: 18px;
   }
 }
 
@@ -532,14 +558,45 @@ select {
   }
   .site-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .site-nav a {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 10px 0;
   }
   .header-actions {
     width: 100%;
     justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .icon-button,
+  .cart-button {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+  .hero {
+    gap: 24px;
+  }
+  .hero-image {
+    min-height: 240px;
   }
   .hero-copy h2 {
-    font-size: 2.3rem;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+  }
+  .hero-copy p {
+    font-size: 1rem;
+  }
+  .newsletter {
+    padding: 24px;
+  }
+  .newsletter-form {
+    width: 100%;
   }
   .stats-grid article,
   .product-card,

@@ -1,19 +1,24 @@
 const mongoose = require('mongoose');
 
 const urlSchema = new mongoose.Schema({
-    shortId:{
-        type:String,
-        required:true,
-        unique:true,
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
     },
-    redirectUrl:{
-        type:String,
-        required:true,
+    shortId: {
+        type: String,
+        required: true,
+        unique: true,
     },
-    visithistory :[{
-        timestamp:{type:Number,default:Date.now},
+    redirectUrl: {
+        type: String,
+        required: true,
+    },
+    visithistory: [{
+        timestamp: { type: Number, default: Date.now },
     }]},
-    {timestamps:true}
+    { timestamps: true }
 );
 
 const Url = mongoose.model('Url',urlSchema);

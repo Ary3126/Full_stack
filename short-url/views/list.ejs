@@ -9,8 +9,8 @@
 <body>
     <main class="page-shell">
         <section class="card card--wide">
-            <h1>All Shortened URLs</h1>
-            <p>Review every shortened link with its redirect target and click count.</p>
+            <h1><%= userName %>'S SHORTENED URLS</h1>
+            <p>Review your shortened links with their redirect targets and click counts.</p>
 
             <% if (urls.length === 0) { %>
                 <p>No URLs have been shortened yet.</p>
@@ -49,6 +49,7 @@
 
             <div class="card-footer">
                 <a class="button secondary" href="/">Back to create new URL</a>
+                <a class="button" href="/logout">Logout</a>
             </div>
         </section>
     </main>
