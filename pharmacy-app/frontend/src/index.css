@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pharmacy-green: #10b981;
+  --color-pharmacy-blue: #3b82f6;
+  --color-pharmacy-dark: #1e293b;
+  --color-pharmacy-light: #f8fafc;
+}
+
+@layer base {
+  body {
+    @apply bg-pharmacy-light text-pharmacy-dark font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg rounded-2xl;
+  }
+  
+  .btn-primary {
+    @apply bg-pharmacy-green text-white px-6 py-2 rounded-full font-semibold hover:bg-emerald-600 transition-all shadow-md hover:shadow-lg active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-pharmacy-green text-pharmacy-green px-6 py-2 rounded-full font-semibold hover:bg-pharmacy-green hover:text-white transition-all active:scale-95;
+  }
+}

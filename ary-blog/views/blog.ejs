@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>
+            <%= blog.title %>
+        </title>
+</head>
+
+<body>
+    <%- include('partials/nav') %>
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <article class="col-lg-8">
+                    <% if (blog.coverImage) { %>
+                        <div class="text-center mb-4">
+                            <img src="<%= blog.coverImage %>" class="img-fluid rounded" alt="<%= blog.title %>"
+                                style="max-width: 100%; height: auto;">
+                        </div>
+                        <% } %>
+
+                            <h1 class="mb-3">
+                                <%= blog.title %>
+                            </h1>
+
+                            <div class="d-flex align-items-center gap-3 text-muted mb-4">
+                                <% if (blog.createdBy) { %>
+                                    <span>By <strong>
+                                            <%= blog.createdBy.fullName %>
+                                        </strong></span>
+                                    <% } %>
+                                        <span>
+                                            <%= new Date(blog.createdAt).toLocaleDateString() %>
+                                        </span>
+                            </div>
+
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <p class="mb-0" style="white-space: pre-wrap;">
+                                        <%= blog.content %>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <hr class="my-5">
+
+                            <div class="mt-4">
+                                <h3 class="h4 mb-4">Comments (<%= comments.length %>)</h3>
+                                
+                                <% if (locals.currentUser) { %>
+                                    <form action="/blog/comment/<%= blog._id %>" method="POST" class="mb-4">
+                                        <div class="d-flex gap-3 align-items-start">
+                                            <img src="<%= currentUser.profileImage %>" width="40" height="40" class="rounded-circle border" style="object-fit: cover;" alt="user avatar">
+                                            <div class="flex-grow-1">
+                                                <textarea class="form-control" name="content" placeholder="Write a comment..." rows="3" required></textarea>
+                                                <button type="submit" class="btn btn-primary btn-sm mt-2">Submit Comment</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                <% } else { %>
+                                    <div class="alert alert-light border mb-4 text-center py-3">
+                                        Please <a href="/user/signin" class="alert-link">Sign in</a> to leave a comment.
+                                    </div>
+                                <% } %>
+
+                                <div class="comments-list mt-3">
+                                    <% if (comments.length === 0) { %>
+                                        <p class="text-muted">No comments yet. Be the first to comment!</p>
+                                    <% } else { %>
+                                        <% comments.forEach(function(comment) { %>
+                                            <% if (comment.createdBy) { %>
+                                                <div class="d-flex gap-3 mb-4 align-items-start">
+                                                    <img src="<%= comment.createdBy.profileImage || '/images/default-avatar.svg' %>" width="40" height="40" class="rounded-circle border" style="object-fit: cover;" alt="<%= comment.createdBy.fullName %>">
+                                                    <div>
+                                                        <div class="d-flex align-items-baseline gap-2">
+                                                            <h6 class="mb-0 fw-bold"><%= comment.createdBy.fullName %></h6>
+                                                            <small class="text-muted"><%= new Date(comment.createdAt).toLocaleDateString() %></small>
+                                                        </div>
+                                                        <p class="mb-0 mt-1 text-secondary" style="white-space: pre-wrap;"><%= comment.content %></p>
+                                                    </div>
+                                                </div>
+                                            <% } %>
+                                        <% }) %>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <a href="/" class="btn btn-outline-primary">&larr; Back to home</a>
+                            </div>
+                </article>
+            </div>
+        </div>
+        <%- include('partials/script') %>
+</body>
+
+</html>

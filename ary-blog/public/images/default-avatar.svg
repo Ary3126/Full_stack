@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Default avatar">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#dce0e3"/>
+  <!-- Head -->
+  <ellipse cx="100" cy="72" rx="36" ry="40" fill="#7a8189"/>
+  <!-- Body / Shoulders -->
+  <ellipse cx="100" cy="195" rx="70" ry="50" fill="#7a8189"/>
+</svg>
