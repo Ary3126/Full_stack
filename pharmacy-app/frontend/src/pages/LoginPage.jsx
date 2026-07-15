@@ -19,7 +19,11 @@ const LoginPage = () => {
 
   useEffect(() => {
     if (userInfo) {
-      navigate(redirect);
+      if (userInfo.isAdmin && redirect === '/') {
+        navigate('/admin');
+      } else {
+        navigate(redirect);
+      }
     }
   }, [userInfo, redirect, navigate]);
 

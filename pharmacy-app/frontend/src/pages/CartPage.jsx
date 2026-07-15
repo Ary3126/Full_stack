@@ -109,7 +109,7 @@ const CartPage = () => {
                       <img src={item.image} alt={item.name} className="w-16 h-16 object-contain bg-gray-50 dark:bg-slate-900 rounded-xl p-2" />
                       <div>
                         <h4 className="font-bold text-gray-800 dark:text-gray-250 text-sm md:text-base line-clamp-1">{item.name}</h4>
-                        <span className="text-sm text-pharmacy-green font-bold">${item.price.toFixed(2)}</span>
+                        <span className="text-sm text-pharmacy-green font-bold">₹{item.price.toFixed(2)}</span>
                       </div>
                     </div>
                     
@@ -228,26 +228,33 @@ const CartPage = () => {
           <div className="space-y-3 text-sm">
             <div className="flex justify-between text-gray-600 dark:text-gray-400">
               <span>Items Total</span>
-              <span>${itemsPrice.toFixed(2)}</span>
+              <span>₹{itemsPrice.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-gray-600 dark:text-gray-400">
               <span>Estimated Tax</span>
-              <span>${taxPrice.toFixed(2)}</span>
+              <span>₹{taxPrice.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-gray-600 dark:text-gray-400">
               <span>Shipping Fee</span>
-              <span>{shippingPrice === 0 ? 'FREE' : `$${shippingPrice.toFixed(2)}`}</span>
+              <span>{shippingPrice === 0 ? 'FREE' : `₹${shippingPrice.toFixed(2)}`}</span>
             </div>
             <hr className="border-gray-100 dark:border-slate-700" />
             <div className="flex justify-between font-bold text-lg text-gray-800 dark:text-gray-100">
               <span>Total Price</span>
-              <span>${totalPrice.toFixed(2)}</span>
+              <span>₹{totalPrice.toFixed(2)}</span>
             </div>
           </div>
 
           {step === 1 && (
             <button 
-              onClick={() => setStep(2)}
+              onClick={() => {
+                if (!userInfo) {
+                  toast.error('Please login to continue checkout.');
+                  navigate('/login?redirect=/cart');
+                } else {
+                  setStep(2);
+                }
+              }}
               className="w-full btn-primary font-bold py-3.5 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer"
             >
               Proceed to Checkout <ArrowRight size={18} />

@@ -25,6 +25,7 @@ const AdminPage = () => {
   const [category, setCategory] = useState('');
   const [countInStock, setCountInStock] = useState(0);
   const [description, setDescription] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     fetchProducts();
@@ -121,6 +122,34 @@ const AdminPage = () => {
     }
   };
 
+  const uploadFileHandler = async (e) => {
+    const file = e.target.files[0];
+    const formData = new FormData();
+    formData.append('image', file);
+    setUploading(true);
+
+    try {
+      const token = userInfo.token; // Assuming token is available
+      const config = {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      };
+
+      const { data } = await import('axios').then((axios) =>
+        axios.default.post('http://localhost:5000/api/upload', formData, config)
+      );
+
+      setImage(data.image);
+      setUploading(false);
+      toast.success('Image uploaded successfully!');
+    } catch (error) {
+      console.error(error);
+      setUploading(false);
+      toast.error('Image upload failed');
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="flex flex-col md:flex-row gap-8 items-start">
@@ -157,7 +186,7 @@ const AdminPage = () => {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div className="rounded-3xl bg-white border border-gray-100 p-6 shadow-sm">
                   <p className="text-xs uppercase text-gray-500">Total Sales</p>
-                  <p className="mt-3 text-3xl font-bold text-gray-900">${totalSales.toFixed(2)}</p>
+                  <p className="mt-3 text-3xl font-bold text-gray-900">₹{totalSales.toFixed(2)}</p>
                 </div>
                 <div className="rounded-3xl bg-white border border-gray-100 p-6 shadow-sm">
                   <p className="text-xs uppercase text-gray-500">Orders</p>
@@ -199,7 +228,7 @@ const AdminPage = () => {
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Price ($)</label>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Price (₹)</label>
                       <input type="number" step="0.01" value={price} onChange={(e) => setPrice(Number(e.target.value))} required className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-pharmacy-green outline-none" />
                     </div>
                     <div>
@@ -208,8 +237,10 @@ const AdminPage = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Image URL</label>
-                    <input value={image} onChange={(e) => setImage(e.target.value)} required className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-pharmacy-green outline-none" />
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Image</label>
+                    <input type="text" value={image} onChange={(e) => setImage(e.target.value)} required className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-pharmacy-green outline-none mb-2" placeholder="Enter image URL" />
+                    <input type="file" onChange={uploadFileHandler} className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+                    {uploading && <p className="text-sm text-gray-500 mt-1">Uploading...</p>}
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
@@ -270,7 +301,7 @@ const AdminPage = () => {
                           <div className="font-semibold text-gray-900">{product.name}</div>
                           <div className="text-xs text-gray-500">{product.category}</div>
                         </td>
-                        <td className="px-4 py-4 font-semibold">${product.price.toFixed(2)}</td>
+                        <td className="px-4 py-4 font-semibold">₹{product.price.toFixed(2)}</td>
                         <td className="px-4 py-4">{product.countInStock}</td>
                         <td className="px-4 py-4">
                           <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${product.countInStock > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
@@ -313,7 +344,7 @@ const AdminPage = () => {
                       <tr key={order._id}>
                         <td className="px-4 py-4 font-mono text-xs">{order._id.substring(18)}</td>
                         <td className="px-4 py-4">{order.user?.name || 'Guest User'}</td>
-                        <td className="px-4 py-4 font-semibold">${order.totalPrice.toFixed(2)}</td>
+                        <td className="px-4 py-4 font-semibold">₹{order.totalPrice.toFixed(2)}</td>
                         <td className="px-4 py-4">
                           {order.isPaid ? (
                             <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">

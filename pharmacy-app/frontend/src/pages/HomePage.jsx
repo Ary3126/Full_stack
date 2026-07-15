@@ -27,48 +27,50 @@ const featureCards = [
 
 const HomePage = () => {
   return (
-    <div className="bg-slate-50 min-h-screen text-gray-800">
-      <section className="bg-white border border-gray-200 rounded-[2rem] shadow-sm overflow-hidden mt-10 mx-4 md:mx-8 mb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="p-10 xl:p-16">
-            <span className="inline-flex items-center gap-2 rounded-full bg-green-100 text-pharmacy-green px-4 py-2 text-sm font-semibold mb-6">
-              <Sparkles size={16} /> Patel Company Dashboard
+    <div className="bg-gradient-to-b from-primary-50 to-pharmacy-light min-h-screen text-pharmacy-dark">
+      <section className="relative glass-card overflow-hidden mt-10 mx-4 md:mx-8 mb-16 border-white/60">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-pharmacy-green/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 relative z-10">
+          <div className="p-10 xl:p-16 flex flex-col justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-pharmacy-green/10 text-pharmacy-green px-4 py-2 text-sm font-bold mb-8 w-fit border border-pharmacy-green/20 shadow-sm backdrop-blur-md">
+              <Sparkles size={16} className="animate-pulse" /> Patel Pharmacy Experience
             </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight max-w-xl mb-6">
-              We make healthcare simple, fast, and reliable.
+            <h1 className="text-5xl md:text-6xl font-extrabold leading-[1.15] max-w-xl mb-6 bg-gradient-to-br from-pharmacy-dark to-pharmacy-green-dark bg-clip-text text-transparent">
+              Healthcare, <br/> simplified for you.
             </h1>
-            <p className="max-w-xl text-gray-600 text-lg leading-8 mb-8">
-              Patel Company is a modern online pharmacy that delivers genuine medicines, trusted health products, and expert consultation with a clean, friendly shopping experience.
+            <p className="max-w-xl text-gray-600/90 text-lg md:text-xl leading-relaxed mb-10 font-medium">
+              Experience a modern online pharmacy that delivers genuine medicines, trusted health products, and expert consultation right to your door.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/products" className="inline-flex items-center gap-2 bg-pharmacy-green text-white font-semibold px-6 py-3 rounded-full shadow-sm hover:bg-emerald-600 transition-colors">
-                Explore Products <ArrowRight size={18} />
+              <Link to="/products" className="btn-primary group">
+                Shop Medicines <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <a href="#services" className="inline-flex items-center gap-2 text-pharmacy-green font-semibold px-6 py-3 rounded-full border border-pharmacy-green/20 hover:bg-pharmacy-green/10 transition-colors">
+              <a href="#services" className="btn-outline">
                 Our Services
               </a>
             </div>
           </div>
-          <div className="relative p-10 xl:p-16 bg-gradient-to-br from-pharmacy-green/10 to-white">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(16,185,129,0.12),_transparent_35%)]"></div>
-            <div className="relative rounded-[1.75rem] bg-white shadow-xl border border-gray-200 p-10 h-full flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pharmacy-green/10 text-pharmacy-green mb-6">
-                  <HeartPulse size={26} />
+          <div className="relative p-10 xl:p-16 flex items-center justify-center">
+            <div className="relative w-full max-w-md aspect-square rounded-[2.5rem] bg-gradient-to-br from-white/60 to-white/20 backdrop-blur-md shadow-2xl border border-white/60 p-8 flex flex-col justify-between overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-br from-pharmacy-green/20 to-primary-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+              <div className="relative z-10">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white shadow-md text-pharmacy-green mb-8 group-hover:scale-110 transition-transform duration-500">
+                  <HeartPulse size={32} />
                 </div>
                 <h2 className="text-2xl font-semibold mb-4">Trusted by patients nationwide</h2>
                 <p className="text-gray-600 leading-7">
                   We combine medicine delivery, prescription handling, and customer support in one seamless platform designed for busy lives.
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-4 mt-10">
-                <div className="rounded-3xl bg-slate-50 p-5 border border-gray-200">
-                  <p className="text-3xl font-bold text-pharmacy-green">4.9/5</p>
-                  <p className="mt-2 text-sm text-gray-500">Customer satisfaction</p>
+              <div className="grid grid-cols-2 gap-4 mt-auto relative z-10">
+                <div className="rounded-2xl bg-white/80 backdrop-blur-sm p-6 border border-white/50 shadow-sm">
+                  <p className="text-4xl font-extrabold text-pharmacy-green bg-gradient-to-r from-pharmacy-green to-primary-500 bg-clip-text text-transparent">4.9/5</p>
+                  <p className="mt-2 text-sm font-semibold text-gray-600">Customer rating</p>
                 </div>
-                <div className="rounded-3xl bg-slate-50 p-5 border border-gray-200">
-                  <p className="text-3xl font-bold text-pharmacy-green">1000+</p>
-                  <p className="mt-2 text-sm text-gray-500">Products available</p>
+                <div className="rounded-2xl bg-white/80 backdrop-blur-sm p-6 border border-white/50 shadow-sm">
+                  <p className="text-4xl font-extrabold text-pharmacy-green bg-gradient-to-r from-pharmacy-green to-primary-500 bg-clip-text text-transparent">10k+</p>
+                  <p className="mt-2 text-sm font-semibold text-gray-600">Happy patients</p>
                 </div>
               </div>
             </div>
@@ -85,14 +87,14 @@ const HomePage = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {featureCards.map((item) => (
-            <div key={item.title} className="rounded-[2rem] bg-white border border-gray-200 p-8 shadow-sm">
-              <div className="mb-5 inline-flex items-center justify-center w-14 h-14 rounded-3xl bg-pharmacy-green/10">
+            <div key={item.title} className="glass-card p-8 group hover:bg-white/90">
+              <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-pharmacy-green/10 to-primary-500/10 shadow-inner group-hover:scale-110 transition-transform duration-300">
                 {item.icon}
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">{item.title}</h3>
-              <p className="text-gray-600 leading-7">{item.description}</p>
+              <h3 className="text-xl font-bold mb-3 text-pharmacy-dark">{item.title}</h3>
+              <p className="text-gray-600 leading-relaxed font-medium">{item.description}</p>
             </div>
           ))}
         </div>

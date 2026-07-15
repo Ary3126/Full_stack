@@ -12,17 +12,43 @@ import AdminPage from './pages/AdminPage';
 function App() {
   return (
     <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/admin" element={<AdminPage />} />
-        </Routes>
-      </Layout>
+      <Routes>
+        <Route path="/" element={
+          <Layout hideHeader={true}>
+            <HomePage />
+          </Layout>
+        } />
+        <Route path="/products" element={
+          <Layout>
+            <ProductsPage />
+          </Layout>
+        } />
+        <Route path="/product/:id" element={
+          <Layout>
+            <ProductPage />
+          </Layout>
+        } />
+        <Route path="/cart" element={
+          <Layout>
+            <CartPage />
+          </Layout>
+        } />
+        <Route path="/login" element={
+          <Layout>
+            <LoginPage />
+          </Layout>
+        } />
+        <Route path="/profile" element={
+          <Layout>
+            <ProfilePage />
+          </Layout>
+        } />
+        <Route path="/admin" element={
+          <Layout>
+            <AdminPage />
+          </Layout>
+        } />
+      </Routes>
     </Router>
   );
 }

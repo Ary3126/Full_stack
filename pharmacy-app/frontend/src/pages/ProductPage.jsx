@@ -108,7 +108,7 @@ const ProductPage = () => {
             </div>
 
             <div className="text-3xl font-bold text-pharmacy-dark dark:text-gray-100 mb-6">
-              ${productDetails.price.toFixed(2)}
+              ₹{productDetails.price.toFixed(2)}
             </div>
 
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">

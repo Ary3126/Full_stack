@@ -24,13 +24,13 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-100 dark:border-slate-800 shadow-sm transition-colors">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-bold text-pharmacy-green flex items-center gap-2">
-          <div className="w-8 h-8 bg-pharmacy-green text-white rounded-lg flex items-center justify-center font-bold text-xl">
+    <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-[0_4px_30px_rgb(0,0,0,0.03)] transition-all duration-300 py-3">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <Link to="/" className="text-2xl font-extrabold text-pharmacy-dark flex items-center gap-3 group">
+          <div className="w-10 h-10 bg-gradient-to-br from-pharmacy-green to-pharmacy-green-light text-white rounded-xl flex items-center justify-center font-bold text-2xl shadow-md group-hover:shadow-pharmacy-green/40 group-hover:scale-105 transition-all">
             +
           </div>
-          Patel Company
+          <span className="bg-gradient-to-r from-pharmacy-dark to-pharmacy-green-dark bg-clip-text text-transparent">Patel</span>
         </Link>
         
         <form onSubmit={(e) => {
@@ -44,24 +44,23 @@ const Header = () => {
             placeholder="Search for medicines, health products..." 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white border border-gray-200 rounded-full py-2.5 pl-5 pr-12 focus:outline-none focus:ring-2 focus:ring-pharmacy-green/50 transition-all text-gray-800"
+            className="w-full bg-gray-50/50 backdrop-blur-sm border border-gray-200/50 rounded-full py-2.5 pl-6 pr-12 focus:outline-none focus:ring-2 focus:ring-pharmacy-green/50 focus:bg-white transition-all text-gray-800 shadow-inner font-medium placeholder:text-gray-400"
           />
-          <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-pharmacy-green transition-colors">
+          <button type="submit" className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-pharmacy-green transition-colors">
             <Search size={20} />
           </button>
         </form>
 
-        <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+        <div className="hidden md:flex items-center gap-8 text-sm font-bold text-gray-500">
           <Link to="/" className="hover:text-pharmacy-green transition-colors">Dashboard</Link>
           <Link to="/products" className="hover:text-pharmacy-green transition-colors">Products</Link>
-          <Link to="/admin" className="hover:text-pharmacy-green transition-colors">Admin</Link>
         </div>
 
         <div className="flex items-center gap-6">
-          <Link to="/cart" className="relative text-gray-600 hover:text-pharmacy-green transition-colors">
-            <ShoppingCart size={24} />
+          <Link to="/cart" className="relative text-gray-500 hover:text-pharmacy-green transition-colors p-2 rounded-full hover:bg-pharmacy-green/5">
+            <ShoppingCart size={22} strokeWidth={2.5} />
             {cartCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
                 {cartCount}
               </span>
             )}

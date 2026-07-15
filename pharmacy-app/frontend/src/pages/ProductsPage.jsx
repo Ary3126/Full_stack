@@ -30,7 +30,7 @@ const ProductCard = ({ product, addToCart }) => {
         <h3 className="text-lg font-semibold text-gray-900 mb-2">{product.name}</h3>
         <p className="text-sm text-gray-500 mb-4">{product.category}</p>
         <div className="flex items-center justify-between gap-4">
-          <span className="text-xl font-bold text-pharmacy-green">${product.price.toFixed(2)}</span>
+          <span className="text-xl font-bold text-pharmacy-green">₹{product.price.toFixed(2)}</span>
           <span className="text-xs text-gray-500">{product.countInStock ? 'In stock' : 'Out of stock'}</span>
         </div>
       </Link>
