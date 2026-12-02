@@ -1,0 +1,24 @@
+16-9-26
+any frontend app building make react environment in that first run the cmd "npx create-react-app project-name" 
+
+17-9-26
+IN REACT WE ARE ANYTHING SEE ITS CALLED AS A COMPONENTS
+SOME RULES ARE IN REACT WRITE FRONTEND IN JSX AND WHENEVER WE MAKE FUNCTION IN BEFORE RENDAR CHECK FUNCTION FIRST LETTER IS IN UPPER-CASE 
+JSX MEANS JAVASCRIPT XML
+JSX IS BEST BECAUSE ITS EASY TO IMPLMENT SOME VARRIABLE ALL THINGS 
+
+18-9-26
+today i learn how to code in react how to import and export  file its easy make sure in that case easy to untestable after long time today we are done with only one video also i make one-half page about todo.
+
+19-9-26
+we are starting props means in that we are add our input value in app.js via rendering i think its easy but its all are understandable some time its complex take revision in that  
+
+22-9-26
+after long time resume this playlist in that i learn about use state hook in that i learn when some value or  component are change or updated this time this component render again means refresh that's really useful also if we are some component call many time also it change by own environment not change all value 
+
+1-10-26
+today we learn about useEffect Hook and in that we are use as a how the component used in timing logging system work vi useeffect main work is some logging timer type of function calling all thing 
+
+
+6-10-26
+make a game about tic tac toe in that show how to make component to export all thing we are show 

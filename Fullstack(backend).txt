@@ -1,0 +1,16 @@
+16-9-26
+before any development start first things make cmd start with "npm init" FOR MAKE PACKAGE FILE 
+
+ 17-9-26
+WHENEVER WE MAKE SEPRATE FILE IN THAT WHEN WE DONE WITH ALL FUNCTION IN THE END OF FILE WE EXPORT ALL FUNCTION AND IN MAIN JS FILE IMPORT THIS FXN THIS IS MAIN BEAUTY OF NODE JS
+
+18-9-26
+ok today i learn about fs module means in that i learn about how to handle file with code also i think mainly its used for logs also its backend make code efficient and reliable that reason i think its used 
+
+22-9-26
+today i learn about NodeJS architecture in that learn about blocking(sync) and non blocking(async) request its about for server user handling that reason
+blocking means this is important 
+non blocking means this task not be important after execution in last his execute 
+
+7-10-26
+today i learn about http methods in that we create small server in that help of fs module we use log in that we have many methods 
